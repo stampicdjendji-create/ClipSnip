@@ -30,6 +30,7 @@ namespace ClipSnip.UI
 
             Loaded += OverlayWindow_Loaded;
             SizeChanged += (_, _) => UpdateScrimAndHint();
+            Closed += (_, _) => ScreenImage.Source = null;
         }
 
         protected override void OnSourceInitialized(EventArgs e)

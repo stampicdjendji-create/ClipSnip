@@ -43,17 +43,23 @@ namespace ClipSnip.UI
 
         public void ShowAndFocus()
         {
-            ComputeResponsiveCardWidth();
             _selectedIndex = 0;
-            RefreshItems();
 
-            // Show briefly to measure actual layout size, then center on active monitor
+            // Show with Opacity=0 first so VisualTreeHelper.GetDpi returns the real monitor DPI
             _suppressDeactivateClose = true;
             Opacity = 0;
             Show();
+            ComputeResponsiveCardWidth();
+            RefreshItems();
             UpdateLayout();
             PositionOnActiveMonitor();
             Opacity = 1;
+
+            IntPtr hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            if (hwnd != IntPtr.Zero)
+            {
+                NativeMethods.SetForegroundWindow(hwnd);
+            }
             Activate();
             Focus();
             _suppressDeactivateClose = false;

@@ -245,11 +245,12 @@ namespace ClipSnip
                 return;
             }
 
-            _overlayWindow = new OverlayWindow(screen);
-            _overlayWindow.Closed += (_, _) => _overlayWindow = null;
+            var overlay = new OverlayWindow(screen);
+            _overlayWindow = overlay;
+            overlay.Closed += (_, _) => _overlayWindow = null;
 
-            bool? ok = _overlayWindow.ShowDialog();
-            BitmapSource? result = _overlayWindow?.SelectedImage;
+            bool? ok = overlay.ShowDialog();
+            BitmapSource? result = overlay.SelectedImage;
             _overlayWindow = null;
 
             if (ok == true && result != null)
