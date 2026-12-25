@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>false</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\Assets\ClipSnip.ico</ApplicationIcon>
+    <RootNamespace>ClipSnip</RootNamespace>
+    <AssemblyName>ClipSnip</AssemblyName>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>ClipSnip</AssemblyTitle>
+    <Product>ClipSnip 纯内存无痕截图器</Product>
+    <Description>Lightweight Windows clipboard-only screenshot utility. Zero disk writes, instant history bar.</Description>
+    <Copyright>Copyright (c) 2026 ClipSnip Contributors</Copyright>
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\Assets\ClipSnip.ico" Link="Assets\ClipSnip.ico" />
+  </ItemGroup>
+
+</Project>
