@@ -39,6 +39,16 @@ namespace ClipSnip.UI
             _store = store ?? throw new ArgumentNullException(nameof(store));
             _onCopyItem = onCopyItem ?? throw new ArgumentNullException(nameof(onCopyItem));
             _onNewCapture = onNewCapture ?? throw new ArgumentNullException(nameof(onNewCapture));
+
+            Title = Strings.HistoryWindowTitle;
+            HeaderTitle.Text = Strings.HistoryHeader;
+            HeaderBadge.Text = Strings.HistoryBadge;
+            NewCaptureButton.Content = Strings.HistoryNewCaptureBtn;
+            ClearButton.Content = Strings.HistoryClearBtn;
+            CloseButton.ToolTip = Strings.HistoryCloseTip;
+            EmptyTitle.Text = Strings.HistoryEmptyTitle;
+            EmptyDesc.Text = Strings.HistoryEmptyDesc("Alt + Shift + Z");
+            FooterHint.Text = Strings.HistoryFooter;
         }
 
         public void ShowAndFocus()
@@ -189,7 +199,7 @@ namespace ClipSnip.UI
                 HorizontalAlignment = HorizontalAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Top,
                 Opacity = 0,
-                ToolTip = "从内存中移除"
+                ToolTip = Strings.HistoryCardRemoveTip
             };
             deleteBtn.Child = new TextBlock
             {
@@ -224,7 +234,7 @@ namespace ClipSnip.UI
             };
             hoverOverlay.Child = new TextBlock
             {
-                Text = "点击复制",
+                Text = Strings.HistoryCardClickCopy,
                 Foreground = Brushes.White,
                 FontFamily = (FontFamily)Application.Current.Resources["AppFont"],
                 FontSize = 11,

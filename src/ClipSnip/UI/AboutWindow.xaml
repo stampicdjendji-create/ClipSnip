@@ -12,12 +12,12 @@
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
             <Image Source="pack://application:,,,/Assets/ClipSnip.ico" Width="44" Height="44" Margin="0,0,14,0" />
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="ClipSnip 纯内存无痕截图器"
+                <TextBlock x:Name="TitleText"
                            Foreground="#F9FAFB"
                            FontFamily="{StaticResource AppFont}"
                            FontSize="17"
                            FontWeight="Bold" />
-                <TextBlock Text="版本 1.0.0 · 开源 MIT 协议"
+                <TextBlock x:Name="SubtitleText"
                            Foreground="#9CA3AF"
                            FontFamily="{StaticResource AppFont}"
                            FontSize="12"
@@ -32,7 +32,7 @@
                 Padding="16,12"
                 Margin="0,18,0,0">
             <StackPanel>
-                <TextBlock Text="快捷键说明"
+                <TextBlock x:Name="ShortcutsTitleText"
                            Foreground="#7DD3FC"
                            FontFamily="{StaticResource AppFont}"
                            FontSize="13"
@@ -40,7 +40,7 @@
                            Margin="0,0,0,8" />
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="150" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
@@ -51,16 +51,16 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Alt + Shift + Z" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="0" Grid.Column="1" Text="开始框选截图，松开即复制到剪切板" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
+                    <TextBlock x:Name="DescCaptureText" Grid.Row="0" Grid.Column="1" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
 
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Alt + Shift + X" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" Text="横向显示最近 5 张缩小版历史截图" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
+                    <TextBlock x:Name="DescHistoryText" Grid.Row="1" Grid.Column="1" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
 
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="数字键 1 - 5" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" Text="历史栏打开时一键复制对应截图" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
+                    <TextBlock x:Name="KeyNumbersText" Grid.Row="2" Grid.Column="0" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
+                    <TextBlock x:Name="DescNumbersText" Grid.Row="2" Grid.Column="1" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
 
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="双击 / Enter" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="3" Grid.Column="1" Text="截图时直接截取当前显示器全屏" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
+                    <TextBlock x:Name="KeyFullText" Grid.Row="3" Grid.Column="0" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
+                    <TextBlock x:Name="DescFullText" Grid.Row="3" Grid.Column="1" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
                 </Grid>
             </StackPanel>
         </Border>
@@ -71,7 +71,7 @@
                 CornerRadius="10"
                 Padding="16,11"
                 Margin="0,12,0,0">
-            <TextBlock Text="隐私承诺：截图仅保存在内存中（最多 5 张），绝不写入硬盘、不联网、不上传任何数据。退出软件后立即清空。"
+            <TextBlock x:Name="PrivacyText"
                        Foreground="#A7F3D0"
                        FontFamily="{StaticResource AppFont}"
                        FontSize="12"
@@ -79,7 +79,7 @@
                        LineHeight="19" />
         </Border>
 
-        <Button Content="知道了"
+        <Button x:Name="OkButton"
                 Width="96"
                 Height="32"
                 Margin="0,18,0,0"

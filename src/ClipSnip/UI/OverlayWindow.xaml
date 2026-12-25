@@ -72,7 +72,7 @@
                 </Border.Effect>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Ellipse Width="8" Height="8" Fill="#38BDF8" Margin="0,0,9,0" />
-                    <TextBlock Text="拖拽框选截图到剪切板  ·  双击或 Enter 截取当前屏幕  ·  Esc / 右键取消"
+                    <TextBlock x:Name="HintText"
                                Foreground="#F3F4F6"
                                FontFamily="{StaticResource AppFont}"
                                FontSize="12.5"

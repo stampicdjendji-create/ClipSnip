@@ -83,6 +83,7 @@
 - **低内存零泄漏**：严格限制最多保留最近 5 张，并及时释放 Win32 GDI 句柄（`HBITMAP` / `HDC`）和全屏底图引用。
 - **单实例保护**：重复双击不会启动多个进程抢占快捷键。
 - **自适应屏幕宽度**：在 1280×720、1366×768 或高分屏笔记本上，5 张历史缩略图会自动调整宽度以完整横向展示。
+- **自动匹配系统语言**：首次启动自动读取 Windows 显示语言，中文系统显示简体中文，其他系统显示 English，无需手动设置。
 
 ## 常见问题 (FAQ)
 
@@ -167,6 +168,7 @@ Right-click the **ClipSnip** tray icon:
 - **Single-instance guard**: Double-clicking twice won't spawn duplicate background processes.
 - **Responsive layout**: Thumbnail width adjusts automatically so all 5 items fit horizontally even on smaller or high-DPI laptop screens.
 - **Live conflict indicator**: If another app already holds a shortcut, ClipSnip notifies you and marks the tray menu item accordingly.
+- **Automatic UI language**: Detects your Windows display language on launch—Simplified Chinese on Chinese systems, English everywhere else, zero config needed.
 
 ## FAQ
 
@@ -217,7 +219,8 @@ ClipSnip/
 │   │   ├── ClipboardHelper.cs      # Bitmap + PNG clipboard writer with retry
 │   │   ├── HotkeyManager.cs        # Global hotkey sink & clean disposal
 │   │   ├── AutoStartHelper.cs      # Optional HKCU Run toggle (off by default)
-│   │   └── IconFactory.cs          # Tray icon loader
+│   │   ├── IconFactory.cs          # Tray icon loader
+│   │   └── Strings.cs              # Zero-disk auto Chinese/English UI strings
 │   └── UI/
 │       ├── OverlayWindow.*         # Full-screen selection overlay
 │       ├── HistoryWindow.*         # Horizontal 5-thumbnail history bar

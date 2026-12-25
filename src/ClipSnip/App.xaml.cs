@@ -51,11 +51,8 @@ namespace ClipSnip
             if (!_ownsMutex)
             {
                 System.Windows.MessageBox.Show(
-                    "ClipSnip 已经在后台运行中。\n\n" +
-                    $"• 按 {CaptureHotkeyText} 开始无痕截图\n" +
-                    $"• 按 {HistoryHotkeyText} 查看最近 5 张历史截图\n\n" +
-                    "可在右下角系统托盘图标找到它。",
-                    "ClipSnip",
+                    Strings.AlreadyRunningMessage(CaptureHotkeyText, HistoryHotkeyText),
+                    Strings.AlreadyRunningTitle,
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 Shutdown();
@@ -74,35 +71,35 @@ namespace ClipSnip
 
             var menu = new ContextMenuStrip();
 
-            _captureMenuItem = new ToolStripMenuItem($"截图到剪切板  ({CaptureHotkeyText})")
+            _captureMenuItem = new ToolStripMenuItem(Strings.TrayCapture(CaptureHotkeyText, ok: true))
             {
                 Font = new Font(menu.Font, System.Drawing.FontStyle.Bold)
             };
             _captureMenuItem.Click += (_, _) => StartCapture();
 
-            _historyMenuItem = new ToolStripMenuItem($"查看最近 5 张  ({HistoryHotkeyText})");
+            _historyMenuItem = new ToolStripMenuItem(Strings.TrayHistory(HistoryHotkeyText, ok: true));
             _historyMenuItem.Click += (_, _) => ShowHistory();
 
-            _clearMenuItem = new ToolStripMenuItem("清空内存历史 (0/5)")
+            _clearMenuItem = new ToolStripMenuItem(Strings.TrayClear(0, HistoryStore.MaxItems))
             {
                 Enabled = false
             };
             _clearMenuItem.Click += (_, _) =>
             {
                 _history.Clear();
-                ShowToast("已清空内存中的历史截图", isWarning: false);
+                ShowToast(Strings.ToastCleared, isWarning: false);
             };
 
-            _autoStartMenuItem = new ToolStripMenuItem("开机自动启动")
+            _autoStartMenuItem = new ToolStripMenuItem(Strings.TrayAutoStart)
             {
                 Checked = AutoStartHelper.IsEnabled()
             };
             _autoStartMenuItem.Click += (_, _) => ToggleAutoStart();
 
-            var aboutItem = new ToolStripMenuItem("使用说明 / 关于");
+            var aboutItem = new ToolStripMenuItem(Strings.TrayAbout);
             aboutItem.Click += (_, _) => ShowAbout();
 
-            var exitItem = new ToolStripMenuItem("退出");
+            var exitItem = new ToolStripMenuItem(Strings.TrayExit);
             exitItem.Click += (_, _) => Shutdown();
 
             menu.Items.Add(_captureMenuItem);
@@ -117,7 +114,7 @@ namespace ClipSnip
             _trayIcon = new NotifyIcon
             {
                 Icon = _appIcon,
-                Text = $"ClipSnip 无痕截图器\n{CaptureHotkeyText} 截图 · {HistoryHotkeyText} 历史",
+                Text = Strings.TrayTooltipNormal(CaptureHotkeyText, HistoryHotkeyText),
                 ContextMenuStrip = menu,
                 Visible = true
             };
@@ -149,42 +146,33 @@ namespace ClipSnip
 
             if (_captureMenuItem != null)
             {
-                _captureMenuItem.Text = captureOk
-                    ? $"截图到剪切板  ({CaptureHotkeyText})"
-                    : $"截图到剪切板  ({CaptureHotkeyText} · 已被占用)";
+                _captureMenuItem.Text = Strings.TrayCapture(CaptureHotkeyText, captureOk);
             }
 
             if (_historyMenuItem != null)
             {
-                _historyMenuItem.Text = historyOk
-                    ? $"查看最近 5 张  ({HistoryHotkeyText})"
-                    : $"查看最近 5 张  ({HistoryHotkeyText} · 已被占用)";
+                _historyMenuItem.Text = Strings.TrayHistory(HistoryHotkeyText, historyOk);
             }
 
             if (captureOk && historyOk)
             {
                 _trayIcon?.ShowBalloonTip(
                     3000,
-                    "ClipSnip 已启动（纯内存不落盘）",
-                    $"{CaptureHotkeyText} 截图到剪切板\n{HistoryHotkeyText} 查看最近 5 张历史截图",
+                    Strings.BalloonReadyTitle,
+                    Strings.BalloonReadyBody(CaptureHotkeyText, HistoryHotkeyText),
                     ToolTipIcon.Info);
             }
             else
             {
                 if (_trayIcon != null)
                 {
-                    _trayIcon.Text = "ClipSnip (有快捷键冲突，请右键点击使用)";
+                    _trayIcon.Text = Strings.TrayTooltipConflict;
                 }
-
-                string msg = "以下快捷键被其他软件占用：\n";
-                if (!captureOk) msg += $"• {CaptureHotkeyText}（截图）\n";
-                if (!historyOk) msg += $"• {HistoryHotkeyText}（历史记录）\n";
-                msg += "仍可通过右键点击托盘图标使用。";
 
                 _trayIcon?.ShowBalloonTip(
                     5000,
-                    "ClipSnip 快捷键冲突",
-                    msg,
+                    Strings.BalloonConflictTitle,
+                    Strings.BalloonConflictBody(captureOk, historyOk, CaptureHotkeyText, HistoryHotkeyText),
                     ToolTipIcon.Warning);
             }
         }
@@ -196,7 +184,7 @@ namespace ClipSnip
                 int count = _history.Count;
                 if (_clearMenuItem != null)
                 {
-                    _clearMenuItem.Text = $"清空内存历史 ({count}/{HistoryStore.MaxItems})";
+                    _clearMenuItem.Text = Strings.TrayClear(count, HistoryStore.MaxItems);
                     _clearMenuItem.Enabled = count > 0;
                 }
 
@@ -241,7 +229,7 @@ namespace ClipSnip
             }
             catch (Exception ex)
             {
-                ShowToast($"截图失败：{ex.Message}", isWarning: true);
+                ShowToast(Strings.ToastCaptureFailed(ex.Message), isWarning: true);
                 return;
             }
 
@@ -260,11 +248,11 @@ namespace ClipSnip
 
                 if (copied)
                 {
-                    ShowToast($"已复制到剪切板  ·  {item.ResolutionText}  ·  历史 {_history.Count}/{HistoryStore.MaxItems}", isWarning: false);
+                    ShowToast(Strings.ToastCopiedNew(item.ResolutionText, _history.Count, HistoryStore.MaxItems), isWarning: false);
                 }
                 else
                 {
-                    ShowToast($"已存入历史，但写入剪切板失败，请按 {HistoryHotkeyText} 重试", isWarning: true);
+                    ShowToast(Strings.ToastCopyRetry(HistoryHotkeyText), isWarning: true);
                 }
             }
         }
@@ -310,11 +298,11 @@ namespace ClipSnip
 
             if (copied)
             {
-                ShowToast($"已复制历史截图  ·  {item.ResolutionText}", isWarning: false);
+                ShowToast(Strings.ToastCopiedHistory(item.ResolutionText), isWarning: false);
             }
             else
             {
-                ShowToast("剪切板正被占用，请稍后重试", isWarning: true);
+                ShowToast(Strings.ToastClipboardBusy, isWarning: true);
             }
         }
 
@@ -338,11 +326,11 @@ namespace ClipSnip
                     _autoStartMenuItem.Checked = target;
                 }
 
-                ShowToast(target ? "已开启开机自启" : "已关闭开机自启", isWarning: false);
+                ShowToast(target ? Strings.ToastAutoStartOn : Strings.ToastAutoStartOff, isWarning: false);
             }
             else
             {
-                ShowToast("无法修改开机自启设置", isWarning: true);
+                ShowToast(Strings.ToastAutoStartFailed, isWarning: true);
             }
         }
 

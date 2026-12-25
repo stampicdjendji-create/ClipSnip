@@ -27,6 +27,7 @@ namespace ClipSnip.UI
             _initialMonitor = ScreenCapture.GetCurrentMonitorBounds();
 
             ScreenImage.Source = _screen.Image;
+            HintText.Text = Strings.OverlayHint;
 
             Loaded += OverlayWindow_Loaded;
             SizeChanged += (_, _) => UpdateScrimAndHint();

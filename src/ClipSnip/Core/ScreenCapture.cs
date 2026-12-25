@@ -49,7 +49,7 @@ namespace ClipSnip.Core
 
             if (width <= 0 || height <= 0)
             {
-                throw new InvalidOperationException("无法获取屏幕尺寸。");
+                throw new InvalidOperationException(Strings.ErrScreenSize);
             }
 
             IntPtr screenDc = IntPtr.Zero;
@@ -62,14 +62,14 @@ namespace ClipSnip.Core
                 screenDc = NativeMethods.GetDC(IntPtr.Zero);
                 if (screenDc == IntPtr.Zero)
                 {
-                    throw new InvalidOperationException("无法获取屏幕设备上下文。");
+                    throw new InvalidOperationException(Strings.ErrScreenDc);
                 }
 
                 memDc = NativeMethods.CreateCompatibleDC(screenDc);
                 hBitmap = NativeMethods.CreateCompatibleBitmap(screenDc, width, height);
                 if (memDc == IntPtr.Zero || hBitmap == IntPtr.Zero)
                 {
-                    throw new InvalidOperationException("无法创建内存位图。");
+                    throw new InvalidOperationException(Strings.ErrMemBitmap);
                 }
 
                 oldObj = NativeMethods.SelectObject(memDc, hBitmap);
@@ -80,7 +80,7 @@ namespace ClipSnip.Core
 
                 if (!ok)
                 {
-                    throw new InvalidOperationException("屏幕截图失败（BitBlt）。");
+                    throw new InvalidOperationException(Strings.ErrBitBlt);
                 }
 
                 BitmapSource raw = Imaging.CreateBitmapSourceFromHBitmap(
