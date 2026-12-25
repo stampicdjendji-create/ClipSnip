@@ -17,10 +17,15 @@ namespace ClipSnip
         private Mutex? _instanceMutex;
         private bool _ownsMutex;
 
+        private const string CaptureHotkeyText = "Alt+Shift+Z";
+        private const string HistoryHotkeyText = "Alt+Shift+X";
+
         private readonly HistoryStore _history = new HistoryStore();
         private HotkeyManager? _hotkeys;
         private NotifyIcon? _trayIcon;
         private Icon? _appIcon;
+        private ToolStripMenuItem? _captureMenuItem;
+        private ToolStripMenuItem? _historyMenuItem;
         private ToolStripMenuItem? _clearMenuItem;
         private ToolStripMenuItem? _autoStartMenuItem;
 
@@ -47,8 +52,8 @@ namespace ClipSnip
             {
                 System.Windows.MessageBox.Show(
                     "ClipSnip 已经在后台运行中。\n\n" +
-                    "• 按 Ctrl + Alt + Z 开始无痕截图\n" +
-                    "• 按 Ctrl + Shift + X 查看最近 5 张历史截图\n\n" +
+                    $"• 按 {CaptureHotkeyText} 开始无痕截图\n" +
+                    $"• 按 {HistoryHotkeyText} 查看最近 5 张历史截图\n\n" +
                     "可在右下角系统托盘图标找到它。",
                     "ClipSnip",
                     MessageBoxButton.OK,
@@ -69,14 +74,14 @@ namespace ClipSnip
 
             var menu = new ContextMenuStrip();
 
-            var captureItem = new ToolStripMenuItem("截图到剪切板  (Ctrl+Alt+Z)")
+            _captureMenuItem = new ToolStripMenuItem($"截图到剪切板  ({CaptureHotkeyText})")
             {
                 Font = new Font(menu.Font, System.Drawing.FontStyle.Bold)
             };
-            captureItem.Click += (_, _) => StartCapture();
+            _captureMenuItem.Click += (_, _) => StartCapture();
 
-            var historyItem = new ToolStripMenuItem("查看最近 5 张  (Ctrl+Shift+X)");
-            historyItem.Click += (_, _) => ShowHistory();
+            _historyMenuItem = new ToolStripMenuItem($"查看最近 5 张  ({HistoryHotkeyText})");
+            _historyMenuItem.Click += (_, _) => ShowHistory();
 
             _clearMenuItem = new ToolStripMenuItem("清空内存历史 (0/5)")
             {
@@ -100,8 +105,8 @@ namespace ClipSnip
             var exitItem = new ToolStripMenuItem("退出");
             exitItem.Click += (_, _) => Shutdown();
 
-            menu.Items.Add(captureItem);
-            menu.Items.Add(historyItem);
+            menu.Items.Add(_captureMenuItem);
+            menu.Items.Add(_historyMenuItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(_clearMenuItem);
             menu.Items.Add(_autoStartMenuItem);
@@ -112,7 +117,7 @@ namespace ClipSnip
             _trayIcon = new NotifyIcon
             {
                 Icon = _appIcon,
-                Text = "ClipSnip 无痕截图器\nCtrl+Alt+Z 截图 · Ctrl+Shift+X 历史",
+                Text = $"ClipSnip 无痕截图器\n{CaptureHotkeyText} 截图 · {HistoryHotkeyText} 历史",
                 ContextMenuStrip = menu,
                 Visible = true
             };
@@ -132,29 +137,48 @@ namespace ClipSnip
 
             bool captureOk = _hotkeys.Register(
                 HotkeyManager.IdCapture,
-                NativeMethods.MOD_CONTROL | NativeMethods.MOD_ALT,
+                NativeMethods.MOD_ALT | NativeMethods.MOD_SHIFT,
                 NativeMethods.VK_Z,
                 StartCapture);
 
             bool historyOk = _hotkeys.Register(
                 HotkeyManager.IdHistory,
-                NativeMethods.MOD_CONTROL | NativeMethods.MOD_SHIFT,
+                NativeMethods.MOD_ALT | NativeMethods.MOD_SHIFT,
                 NativeMethods.VK_X,
                 ToggleHistory);
+
+            if (_captureMenuItem != null)
+            {
+                _captureMenuItem.Text = captureOk
+                    ? $"截图到剪切板  ({CaptureHotkeyText})"
+                    : $"截图到剪切板  ({CaptureHotkeyText} · 已被占用)";
+            }
+
+            if (_historyMenuItem != null)
+            {
+                _historyMenuItem.Text = historyOk
+                    ? $"查看最近 5 张  ({HistoryHotkeyText})"
+                    : $"查看最近 5 张  ({HistoryHotkeyText} · 已被占用)";
+            }
 
             if (captureOk && historyOk)
             {
                 _trayIcon?.ShowBalloonTip(
                     3000,
                     "ClipSnip 已启动（纯内存不落盘）",
-                    "Ctrl+Alt+Z 截图到剪切板\nCtrl+Shift+X 查看最近 5 张历史截图",
+                    $"{CaptureHotkeyText} 截图到剪切板\n{HistoryHotkeyText} 查看最近 5 张历史截图",
                     ToolTipIcon.Info);
             }
             else
             {
+                if (_trayIcon != null)
+                {
+                    _trayIcon.Text = "ClipSnip (有快捷键冲突，请右键点击使用)";
+                }
+
                 string msg = "以下快捷键被其他软件占用：\n";
-                if (!captureOk) msg += "• Ctrl + Alt + Z（截图）\n";
-                if (!historyOk) msg += "• Ctrl + Shift + X（历史记录）\n";
+                if (!captureOk) msg += $"• {CaptureHotkeyText}（截图）\n";
+                if (!historyOk) msg += $"• {HistoryHotkeyText}（历史记录）\n";
                 msg += "仍可通过右键点击托盘图标使用。";
 
                 _trayIcon?.ShowBalloonTip(
@@ -239,7 +263,7 @@ namespace ClipSnip
                 }
                 else
                 {
-                    ShowToast("已存入历史，但写入剪切板失败，请按 Ctrl+Shift+X 重试", isWarning: true);
+                    ShowToast($"已存入历史，但写入剪切板失败，请按 {HistoryHotkeyText} 重试", isWarning: true);
                 }
             }
         }

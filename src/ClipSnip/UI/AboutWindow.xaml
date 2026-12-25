@@ -50,10 +50,10 @@
                         <RowDefinition Height="24" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Ctrl + Alt + Z" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Alt + Shift + Z" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="开始框选截图，松开即复制到剪切板" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
 
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Ctrl + Shift + X" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Alt + Shift + X" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />
                     <TextBlock Grid.Row="1" Grid.Column="1" Text="横向显示最近 5 张缩小版历史截图" Foreground="#D1D5DB" FontFamily="{StaticResource AppFont}" />
 
                     <TextBlock Grid.Row="2" Grid.Column="0" Text="数字键 1 - 5" Foreground="#F3F4F6" FontFamily="{StaticResource AppFont}" FontWeight="SemiBold" />

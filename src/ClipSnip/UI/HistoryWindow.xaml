@@ -137,7 +137,7 @@
                     <Button Content="+ 截图"
                             Style="{StaticResource PrimaryButtonStyle}"
                             Margin="0,0,8,0"
-                            ToolTip="Ctrl + Alt + Z"
+                            ToolTip="Alt + Shift + Z"
                             Click="NewCaptureButton_Click" />
                     <Button x:Name="ClearButton"
                             Content="清空"
@@ -174,7 +174,7 @@
                                FontSize="14.5"
                                FontWeight="SemiBold"
                                HorizontalAlignment="Center" />
-                    <TextBlock Text="按 Ctrl + Alt + Z 开始无痕截图，最多保留最近 5 张（仅存内存）"
+                    <TextBlock Text="按 Alt + Shift + Z 开始无痕截图，最多保留最近 5 张（仅存内存）"
                                Foreground="#9CA3AF"
                                FontFamily="{StaticResource AppFont}"
                                FontSize="12"
