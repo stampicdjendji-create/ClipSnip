@@ -36,11 +36,12 @@
 ## 小白 3 步上手
 
 ### 1. 下载
-打开本仓库右侧 **[Releases](../../releases)** 页面，下载最新的 **`ClipSnip.exe`**（单文件绿色版，不到 100 KB）。
+打开本仓库右侧 **[Releases](../../releases)** 页面，提供两种下载方式（任选其一）：
+- **安装版（推荐小白）**：下载 **`ClipSnip-vX.Y.Z-setup.exe`**，无需管理员权限，**默认创建桌面快捷方式与开始菜单入口**，支持在 Windows 应用中一键卸载。
+- **绿色免安装版**：下载 **`ClipSnip.exe`**（单文件约 105 KB），双击即用；右键托盘可一键创建桌面快捷方式。
 
 ### 2. 运行
-直接**双击 `ClipSnip.exe`** 启动。  
-没有安装向导、不需要管理员权限。启动后它会自动缩到桌面**右下角系统托盘**（蓝色方框图标），静默等待你的快捷键。
+安装完成后（或双击绿色版后），程序会自动缩到桌面**右下角系统托盘**（蓝色方框图标），静默等待你的快捷键。
 
 > **提示**：如果 Windows 弹出“已保护你的电脑 (SmartScreen)”，点击 **更多信息 → 仍要运行** 即可（个人开源工具未购买商业代码签名证书属正常现象，你也可以随时自行编译源代码）。
 
@@ -73,6 +74,7 @@
 - **查看最近 5 张 (`Alt+Shift+X`)**
 - **清空内存历史 (N/5)** — 一键释放内存
 - **开机自动启动** — 默认关闭；开启后仅写入当前用户标准启动项 (`HKCU\...\Run`)
+- **桌面快捷方式** — 一键在桌面创建 / 移除 `ClipSnip.lnk`
 - **使用说明 / 关于**
 - **退出** — 退出时自动清空所有内存截图
 
@@ -120,11 +122,12 @@ Yet built-in tools like Windows Snipping Tool or OEM managers often auto-save ev
 ## Quick Start (3 Steps)
 
 ### 1. Download
-Go to the **[Releases](../../releases)** page and grab the latest **`ClipSnip.exe`** (~95 KB single executable).
+Go to the **[Releases](../../releases)** page and choose either:
+- **Installer (Recommended)**: **`ClipSnip-vX.Y.Z-setup.exe`** — no admin rights needed, **creates a Desktop shortcut & Start Menu entry by default**, and cleanly uninstalls via Windows Apps.
+- **Portable**: **`ClipSnip.exe`** (~105 KB single file) — double-click to run anywhere; optionally create a Desktop shortcut from the tray menu.
 
 ### 2. Run
-Just **double-click `ClipSnip.exe`**.  
-No installer, no admin rights needed. It sits quietly in your **system tray** (bottom-right corner, blue frame icon) waiting for your shortcut.
+Once installed (or launched directly), ClipSnip sits quietly in your **system tray** (bottom-right corner, blue frame icon) waiting for your shortcut.
 
 > **Note**: If Windows SmartScreen displays *"Windows protected your PC"*, click **More info → Run anyway** (standard for unsigned indie open-source tools; you can also build from source yourself).
 
@@ -157,6 +160,7 @@ Right-click the **ClipSnip** tray icon:
 - **View last 5 (`Alt+Shift+X`)**
 - **Clear in-memory history (N/5)** — frees RAM immediately
 - **Launch at startup** — off by default; only writes to standard `HKCU\...\Run` when enabled
+- **Desktop shortcut** — toggle `ClipSnip.lnk` on your Desktop with one click
 - **Help / About**
 - **Exit** — clears all in-memory screenshots on exit
 
@@ -208,8 +212,11 @@ git push origin v1.0.0
 
 ```text
 ClipSnip/
-├── .github/workflows/release.yml   # CI build & GitHub Release workflow
+├── .github/
+│   ├── ISSUE_TEMPLATE/             # Bug report & feature request forms
+│   └── workflows/release.yml       # CI build, Inno Setup installer & Release
 ├── Assets/ClipSnip.ico             # Multi-resolution icon (16–256px)
+├── installer/ClipSnip.iss          # Inno Setup 6 script (desktop shortcut default ON)
 ├── src/ClipSnip/
 │   ├── Native/NativeMethods.cs     # Win32 P/Invoke (hotkeys, BitBlt, DPI, monitors)
 │   ├── Core/
@@ -219,6 +226,7 @@ ClipSnip/
 │   │   ├── ClipboardHelper.cs      # Bitmap + PNG clipboard writer with retry
 │   │   ├── HotkeyManager.cs        # Global hotkey sink & clean disposal
 │   │   ├── AutoStartHelper.cs      # Optional HKCU Run toggle (off by default)
+│   │   ├── ShortcutHelper.cs       # Desktop .lnk create/remove helper
 │   │   ├── IconFactory.cs          # Tray icon loader
 │   │   └── Strings.cs              # Zero-disk auto Chinese/English UI strings
 │   └── UI/
@@ -226,6 +234,9 @@ ClipSnip/
 │       ├── HistoryWindow.*         # Horizontal 5-thumbnail history bar
 │       ├── ToastWindow.*           # Non-focus-stealing toast notification
 │       └── AboutWindow.*           # Shortcuts & privacy dialog
+├── Directory.Build.props           # Shared version & compiler settings
+├── .editorconfig                   # Formatting conventions
+├── CONTRIBUTING.md                 # Bilingual contribution guide
 ├── ClipSnip.sln
 ├── LICENSE                         # MIT License
 └── README.md

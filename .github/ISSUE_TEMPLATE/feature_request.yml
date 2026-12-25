@@ -1,0 +1,17 @@
+name: Feature Request / 功能建议
+description: Suggest an improvement or new idea for ClipSnip
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Scenario / 使用场景
+      placeholder: Describe the scenario where this feature would help.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 建议方案
+    validations:
+      required: true

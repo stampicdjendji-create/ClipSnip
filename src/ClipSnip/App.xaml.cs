@@ -28,6 +28,7 @@ namespace ClipSnip
         private ToolStripMenuItem? _historyMenuItem;
         private ToolStripMenuItem? _clearMenuItem;
         private ToolStripMenuItem? _autoStartMenuItem;
+        private ToolStripMenuItem? _shortcutMenuItem;
 
         private OverlayWindow? _overlayWindow;
         private HistoryWindow? _historyWindow;
@@ -96,6 +97,12 @@ namespace ClipSnip
             };
             _autoStartMenuItem.Click += (_, _) => ToggleAutoStart();
 
+            _shortcutMenuItem = new ToolStripMenuItem(Strings.TrayDesktopShortcut)
+            {
+                Checked = ShortcutHelper.Exists()
+            };
+            _shortcutMenuItem.Click += (_, _) => ToggleDesktopShortcut();
+
             var aboutItem = new ToolStripMenuItem(Strings.TrayAbout);
             aboutItem.Click += (_, _) => ShowAbout();
 
@@ -107,6 +114,7 @@ namespace ClipSnip
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(_clearMenuItem);
             menu.Items.Add(_autoStartMenuItem);
+            menu.Items.Add(_shortcutMenuItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(aboutItem);
             menu.Items.Add(exitItem);
@@ -331,6 +339,26 @@ namespace ClipSnip
             else
             {
                 ShowToast(Strings.ToastAutoStartFailed, isWarning: true);
+            }
+        }
+
+        private void ToggleDesktopShortcut()
+        {
+            bool create = !ShortcutHelper.Exists();
+            bool ok = create ? ShortcutHelper.Create() : ShortcutHelper.Remove();
+
+            if (ok)
+            {
+                if (_shortcutMenuItem != null)
+                {
+                    _shortcutMenuItem.Checked = create;
+                }
+
+                ShowToast(create ? Strings.ToastShortcutCreated : Strings.ToastShortcutRemoved, isWarning: false);
+            }
+            else
+            {
+                ShowToast(Strings.ToastShortcutFailed, isWarning: true);
             }
         }
 

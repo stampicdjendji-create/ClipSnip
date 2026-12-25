@@ -47,8 +47,10 @@ namespace ClipSnip.Core
             $"Clear history ({count}/{max})");
 
         public static string TrayAutoStart => T("开机自动启动", "Launch at startup");
+        public static string TrayDesktopShortcut => T("桌面快捷方式", "Desktop shortcut");
         public static string TrayAbout => T("使用说明 / 关于", "Help / About");
         public static string TrayExit => T("退出", "Exit");
+        public static string ShortcutDescription => T("ClipSnip 纯内存无痕截图器", "ClipSnip Clipboard-Only Screenshot Utility");
 
         // Keep strictly under WinForms NotifyIcon 63-char limit
         public static string TrayTooltipNormal(string capKey, string histKey) => T(
@@ -102,6 +104,9 @@ namespace ClipSnip.Core
         public static string ToastAutoStartOn => T("已开启开机自启", "Launch at startup enabled");
         public static string ToastAutoStartOff => T("已关闭开机自启", "Launch at startup disabled");
         public static string ToastAutoStartFailed => T("无法修改开机自启设置", "Could not update startup setting");
+        public static string ToastShortcutCreated => T("已创建桌面快捷方式", "Desktop shortcut created");
+        public static string ToastShortcutRemoved => T("已移除桌面快捷方式", "Desktop shortcut removed");
+        public static string ToastShortcutFailed => T("无法操作桌面快捷方式", "Could not update desktop shortcut");
 
         // Errors
         public static string ErrScreenSize => T("无法获取屏幕尺寸。", "Unable to get screen size.");
